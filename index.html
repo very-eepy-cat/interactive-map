@@ -20,7 +20,7 @@ footer{padding:11px 18px;border-top:1px solid var(--line);color:var(--dim);font-
 (()=>{'use strict';const D=JSON.parse(document.getElementById('page-data').textContent),$=id=>document.getElementById(id),canvas=$('view'),marks=$('marks'),storageKey='new-york-treasury-chests-v1',icons=D.icons;
 let found;try{found=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{found=new Set}
 let selected=null,toastTimer,cam={target:[...D.camera.target],yaw:D.camera.yaw,pitch:D.camera.pitch,distance:D.camera.distance};
-const pad=n=>String(n).padStart(2,'0'),name=p=>'Polarizer '+pad(p.n),photo=(p,small)=>'photos/'+pad(p.n)+(small?'-small':'')+'.jpg';const key=p=>p.x+','+p.y+','+p.z,isFound=p=>found.has(key(p)),gameZ=p=>-p.z,placed=[];
+const pad=n=>String(n).padStart(2,'0'),name=p=>'Polarizer '+pad(p.n),photo=p=>'photos/'+pad(p.n)+'.jpg';const key=p=>p.x+','+p.y+','+p.z,isFound=p=>found.has(key(p)),gameZ=p=>-p.z,placed=[];
 // ---- camera: orbit about a ground point, 65 degree vertical field of view
 const T=Math.tan(65*Math.PI/360),rad=Math.PI/180,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
 function basis(){const cp=Math.cos(cam.pitch*rad),eye=[cam.target[0]+cam.distance*cp*Math.cos(cam.yaw*rad),cam.target[1]+cam.distance*Math.sin(cam.pitch*rad),cam.target[2]+cam.distance*cp*Math.sin(cam.yaw*rad)],f=norm(sub(cam.target,eye)),r=norm(cross(f,[0,1,0])),u=cross(r,f);return{eye,f,r,u,w:canvas.clientWidth||1,h:canvas.clientHeight||1}}
